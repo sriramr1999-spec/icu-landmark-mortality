@@ -1,0 +1,6 @@
+Situation (cohort before the landmark exclusions),Stays,Handling in this study
+ICU stays whose ICU length of stay is exactly 24 h (outtime = landmark),2,"kept (los >= 1 day is inclusive; window ends at the landmark, inclusive)"
+Deaths recorded exactly at the landmark (deathtime = landmark),0,excluded (rule is deathtime <= landmark)
+"Hospital discharge exactly at the landmark (dischtime = landmark), survivors",0,excluded (rule is dischtime <= landmark)
+Deaths after the landmark but within 1 hour of it,48,kept
+Survivors discharged within 1 hour after the landmark,131,kept

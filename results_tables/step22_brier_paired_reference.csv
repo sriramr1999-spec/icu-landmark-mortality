@@ -1,0 +1,3 @@
+Contrast,Diff,lo,hi
+Brier: LightGBM recalibrated minus ref_recal,-0.012444234427723716,-0.014294312506826931,-0.010581851113035286
+Brier: LightGBM recalibrated minus our_recal,-0.013422318204070957,-0.015347227207958869,-0.01149826801124668

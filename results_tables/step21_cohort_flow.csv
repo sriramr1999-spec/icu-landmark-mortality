@@ -1,0 +1,7 @@
+Step,ICU stays,Hospital admissions,Patients,Note
+All ICU stays in MIMIC-IV,94458,85242,65366,
+First ICU stay per hospital admission,85242,85242,65366,9216 later stays of the same admission removed
+ICU length of stay >= 24 h (los >= 1 day),67224,67224,53714,
+Linked to admission and patient tables,67224,67224,53714,0 without an admission record
+Adults (patients.anchor_age >= 18),67224,67224,53714,0 excluded; age eligibility uses anchor_age (age at the anchor year)
+Alive and in hospital at ICU admission + 24 h (landmark),66902,66902,53471,"excluded: 221 deaths at/before the landmark, 9 flagged deaths without a death time, 92 survivors discharged from hospital at/before the landmark"
