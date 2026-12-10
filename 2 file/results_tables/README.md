@@ -1,0 +1,1 @@
+Place here the aggregate CSV outputs written by steps 19-22 (`step19_*.csv`, `step20_*.csv` except `oasis_reference_bq.csv`, `step21_*.csv` except `*test_predictions*`, `step22_*.csv`). They contain no patient-level data. The same numbers are in Supplementary Tables S8-S13.
