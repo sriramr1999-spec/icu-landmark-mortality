@@ -30,6 +30,10 @@ The scripts were run in one Google Colab session per step, with the MIMIC-IV fil
 11. `05_revision_analyses/step20_oasis_reference_benchmark` (needs BigQuery access to the PhysioNet `physionet-data.mimiciv_3_1_derived.oasis` table; see below)
 12. `05_revision_analyses/step21_lab_availability_cohort_flow` (needs the raw `icustays`, `admissions`, `patients` and `labevents` files; reads the `step19_*` predictions)
 13. `05_revision_analyses/step22_reference_threshold_dca_subgroups` (reads the `step19_*` predictions and the reference table saved by step 20; no BigQuery sign-in; writes aggregate `step22_*` files and a figure)
+14. `05_revision_analyses/step23_vitals_storetime_audit` (needs the raw `icustays` and `chartevents` files; writes aggregate `step23_*` files)
+15. `05_revision_analyses/step24_vitals_labs_availability_refit` (needs raw `icustays`, `chartevents` and `labevents`; reads the modelling table, `step19_*` predictions, `oasis_scores.csv` and the reference table from step 20; refits all four models with laboratory results and vital signs restricted to values stored by the 24-hour landmark and writes aggregate `step24_*` files plus one row-level file, `step24_test_predictions_availability.csv`, which must not be shared; about 1-1.5 hours)
+
+Location note: steps 1-21 are in the folder `2 file/code/`; steps 22-24 are in `code/05_revision_analyses/`. The results of steps 21, 23 and 24 are reported in Supplementary Table S10.
 
 Steps 13 to 18 overwrite the earlier tables and keep backups (`*_before_*.csv`). The final features therefore come from steps 13 and 18, and the final OASIS scores from steps 16 and 18.
 
@@ -37,7 +41,7 @@ Steps 13 to 18 overwrite the earlier tables and keep backups (`*_before_*.csv`).
 1. Obtain MIMIC-IV 3.1 from PhysioNet (credentialed access, signed data use agreement). Put the `hosp` and `icu` folders in your own storage.
 2. Edit `BASE` (output folder) at the top of each notebook. Run steps 1-13 in the order above. Fixed seed 42; the patient-level split, bootstrap resamples and models are reproducible with the pinned package versions in `requirements.txt`.
 3. Step 20 queries the table `physionet-data.mimiciv_3_1_derived.oasis` in BigQuery. This requires a Google account linked to your PhysioNet profile, with MIMIC-IV BigQuery access approved on PhysioNet, and your own Google Cloud project (set `PROJECT` or the `GCP_PROJECT` environment variable). If the pop-up sign-in fails because the Colab account differs from the PhysioNet-linked account, run the manual sign-in cell. The notebook also clones MIT-LCP/mimic-code and prints the commit and SQL used (commit e3e0310 was used for the manuscript).
-4. Step 21 takes 20-40 minutes to read `labevents`; set `CHECK_VITALS=1` to repeat the storage-time check for vital signs (not part of the manuscript).
+4. Step 21 takes 20-40 minutes to read `labevents`; the storage-time check for vital signs is done in steps 23 and 24.
 5. Row-level files (`*_test_predictions*.csv`, `oasis_reference_bq.csv`, the modelling table) derive from restricted-access data and are not part of this repository; regenerate them with the steps above.
 
 ## Version
